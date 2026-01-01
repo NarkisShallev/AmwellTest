@@ -1,0 +1,40 @@
+<div class="controls-wrapper">
+  <app-search-box [(value)]="search" [disabled]="controlsDisabled()"></app-search-box>
+  <button (click)="openModal()" class="add-post-btn" [disabled]="controlsDisabled()"> Add Post </button>
+</div>
+
+@if (showForm()) {
+<div class="modal-overlay" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Add New Post</h2>
+      <button class="close-btn" (click)="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <app-add-post-form (add)="addPost($event)"></app-add-post-form>
+    </div>
+  </div>
+</div>
+}
+
+@if (loading()) {
+<div class="loader">Loading...</div>
+
+} @else if (error()) {
+<div class="error">{{ error() }}</div>
+
+} @else if (filteredPosts().length === 0) {
+<div class="empty-state">
+  {{ search() ? 'No matching posts.' : 'No posts available.' }}
+</div>
+
+} @else {
+<div class="posts-grid">
+  @for (post of filteredPosts(); track post.id) {
+  <div class="post-card">
+    <h3>{{ post.title }}</h3>
+    <p>{{ post.body }}</p>
+  </div>
+  }
+</div>
+}

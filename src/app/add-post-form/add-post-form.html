@@ -1,0 +1,8 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="add-form">
+  <input type="text" placeholder="Title" formControlName="title">
+  <textarea placeholder="Body" formControlName="body"></textarea>
+
+  <button type="submit" [disabled]="form.invalid">
+    Add Post
+  </button>
+</form>
