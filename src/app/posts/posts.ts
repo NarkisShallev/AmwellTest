@@ -48,7 +48,7 @@ export class PostsComponent {
 
   addPost(data: Omit<Post, 'id'>) {
     this.postsService.addPost(data);
-    this.showForm.set(false);
+    this.closeModal();
   }
 
   @HostListener('document:keydown.escape')
